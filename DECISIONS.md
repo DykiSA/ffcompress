@@ -35,17 +35,17 @@ This document records key design decisions and their rationale for the FFCompres
 
 ## 3. Output File Naming
 
-**Decision:** Single file: `compressed_<original>_<datetime>.<ext>`; multiple files: same directory as first input, original names preserved.
+**Decision:** Both single-file and multiple-file modes name outputs `compressed_<original>_<datetime>.<ext>`: single-file output goes to the same directory as the input; multiple-file output goes to the same directory as the first input.
 
 **Rationale:**
 - The `compressed_` prefix distinguishes output from input.
 - The datetime suffix prevents collisions when re-running on the same file.
-- For multiple files, keeping original names avoids rename complexity.
+- For multiple files, the same pattern keeps naming consistent across modes.
 - Using the input's directory as the default output location is intuitive (no path confusion).
 
 **Collision handling:**
-- If two files have the same base name in different directories, the datetime suffix prevents collision.
-- If two files have the same name in the same directory, the datetime suffix still applies because the output is always in the same directory.
+- If two files have the same base name in different directories and are written to a shared output directory within the same second, their output names can collide (and `-y` overwrites).
+- If multiple files are processed in the same run, the datetime suffix still applies to each output.
 
 ## 4. Directory Input Handling
 
