@@ -9,16 +9,16 @@ import (
 )
 
 func main() {
-	var outputDir *string
-	outputDir = flag.String("o", "", "output directory (default: same directory as input)")
+	var outputDir string
+	flag.StringVar(&outputDir, "o", "", "output directory (default: same directory as input)")
+	flag.StringVar(&outputDir, "output-dir", "", "output directory (default: same directory as input)")
 	flag.Parse()
 	var inputFiles []string
 	inputFiles = flag.Args()
 
 	if len(inputFiles) == 0 {
 		fmt.Fprintln(os.Stderr, "Error: no input files specified")
-		fmt.Fprintln(os.Stderr, "Usage: ffcompress <input-file-or-directory> [input-file...]")
-		fmt.Fprintln(os.Stderr, "       ffcompress -o <dir> <input1> <input2> ...")
+		fmt.Fprintln(os.Stderr, "Usage: ffcompress [-o <dir> | --output-dir <dir>] <input-file-or-directory> [input-file...]")
 		os.Exit(1)
 	}
 
@@ -59,8 +59,8 @@ func main() {
 
 	// Determine output directory
 	var outDir string
-	if *outputDir != "" {
-		outDir = *outputDir
+	if outputDir != "" {
+		outDir = outputDir
 	} else if len(allInputs) == 1 {
 		// Single file: output next to input
 		outDir = filepath.Dir(allInputs[0])
