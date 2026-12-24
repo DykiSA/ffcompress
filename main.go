@@ -80,6 +80,9 @@ func main() {
 
 	// Process each file
 	total := len(allInputs)
+	processed := 0
+	skipped := 0
+	failed := 0
 	for i, input := range allInputs {
 		fmt.Printf("[%d/%d] Processing: %s\n", i+1, total, input)
 
@@ -87,6 +90,7 @@ func main() {
 		mediaType := detectMediaType(input)
 		if mediaType == MediaTypeUnknown {
 			fmt.Printf("  Skipping unsupported file type: %s\n", input)
+			skipped++
 			continue
 		}
 
@@ -94,6 +98,7 @@ func main() {
 		mediaInfo := getMediaInfo(input, mediaType)
 		if mediaInfo == nil {
 			fmt.Printf("  Error: could not read media info for %s\n", input)
+			failed++
 			continue
 		}
 
@@ -120,12 +125,14 @@ func main() {
 		err := executeCommand("ffmpeg", args)
 		if err != nil {
 			fmt.Printf("  Error processing %s: %v\n", input, err)
+			failed++
 		} else {
 			size := getOutputSize(outputPath)
 			fmt.Printf("  Done: %s (%s)\n", outputPath, formatBytes(size))
+			processed++
 		}
 		fmt.Println()
 	}
 
-	fmt.Printf("Processed %d file(s). Output in: %s\n", total, outDir)
+	fmt.Printf("Processed %d of %d file(s) (skipped: %d, failed: %d). Output in: %s\n", processed, total, skipped, failed, outDir)
 }
