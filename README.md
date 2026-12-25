@@ -86,6 +86,16 @@ Output: all supported media files in `./compressed-out`
 
 > **Note:** Flags must be specified before input files/directories. For example: `ffcompress -o /output /input`.
 
+## Supported Formats
+
+| Media type | Extensions (case-insensitive) |
+|------------|------------------------------|
+| Video | `.mp4`, `.mov`, `.mkv`, `.webm`, `.avi` |
+| Image | `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp` |
+| Audio | `.mp3`, `.ogg`, `.aac`, `.wav`, `.opus` |
+
+Output keeps the input's extension (e.g. `clip.MOV` → `compressed_clip_YYYYMMDD_HHMMSS.MOV`), so a `.mov` input stays a QuickTime MOV file re-encoded as H.264. Other files inside a directory input are skipped with a warning.
+
 ## Compression Strategy
 
 The CLI mirrors the FFShare Android app's FFmpeg parameter generation:

@@ -14,6 +14,8 @@ func detectMediaType(path string) MediaType {
 	switch ext {
 	case ".mp4":
 		return MediaTypeVideo
+	case ".mov":
+		return MediaTypeVideo
 	case ".mkv":
 		return MediaTypeVideo
 	case ".webm":
@@ -79,6 +81,8 @@ func determineOutputMediaType(mediaType MediaType, input string) OutputMediaType
 	switch ext {
 	case ".mp4":
 		return OutputMediaTypeMP4
+	case ".mov":
+		return OutputMediaTypeMOV
 	case ".mkv":
 		return OutputMediaTypeMKV
 	case ".webm":

@@ -20,6 +20,7 @@ type OutputMediaType string
 
 const (
 	OutputMediaTypeMP4  OutputMediaType = "mp4"
+	OutputMediaTypeMOV  OutputMediaType = "mov"
 	OutputMediaTypeMKV  OutputMediaType = "mkv"
 	OutputMediaTypeWEBM OutputMediaType = "webm"
 	OutputMediaTypeAVI  OutputMediaType = "avi"
@@ -77,7 +78,7 @@ func NewParamMaker() *ParamMaker {
 
 func isVideoOutput(output OutputMediaType) bool {
 	switch output {
-	case OutputMediaTypeMP4, OutputMediaTypeMKV, OutputMediaTypeWEBM, OutputMediaTypeAVI:
+	case OutputMediaTypeMP4, OutputMediaTypeMOV, OutputMediaTypeMKV, OutputMediaTypeWEBM, OutputMediaTypeAVI:
 		return true
 	}
 	return false

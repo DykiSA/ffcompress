@@ -143,6 +143,8 @@ This sets width to 1080 and auto-calculates height (1920) maintaining the 9:16 a
 - No dependency on external libraries.
 - Extension-based detection is reliable for well-known file types.
 
+**Supported extensions:** `.mp4`, `.mov`, `.mkv`, `.webm`, `.avi` (video); `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp` (image); `.mp3`, `.ogg`, `.aac`, `.wav`, `.opus` (audio). `.mov` follows the upstream FFShare mapping (line 124 of `utils/Utils.kt`, `"mov" to MediaType.MP4`), except the CLI keeps the `.mov` extension/container for the output instead of renaming to `.mp4`.
+
 **Limitations:**
 - Cannot detect file type from magic bytes (e.g., a renamed MP4 file with .txt extension would be misidentified).
 - This limitation is acceptable for the current scope.
